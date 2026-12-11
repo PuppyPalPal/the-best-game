@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dragon Survival: The Mystery of Aaravos</title>
+  <style>
+    :root { --ink: #f7f1df; --gold: #d8ad48; --red: #a83b32; --panel: rgba(20, 27, 24, 0.88); }
+    * { box-sizing: border-box; }
+    body { margin: 0; overflow: hidden; background: #8bb68b; color: var(--ink); font-family: Georgia, "Times New Roman", serif; }
+    canvas { display: block; }
+    #hud { position: fixed; inset: 18px 18px auto; display: flex; justify-content: space-between; gap: 12px; pointer-events: none; z-index: 5; }
+    .panel { min-width: 190px; background: var(--panel); border: 1px solid rgba(216, 173, 72, 0.55); border-radius: 6px; padding: 10px 12px; backdrop-filter: blur(5px); }
+    #stats { display: grid; grid-template-columns: 1fr 70px; gap: 7px 12px; align-items: center; }
+    .label { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; }
+    .bar { height: 8px; background: #3a4038; border-radius: 2px; overflow: hidden; }
+    .fill { height: 100%; width: 100%; transition: width 100ms linear; }
+    #healthFill { background: #c65b4b; }
+    #staminaFill { background: #63a57a; }
+    #scorePanel { text-align: right; }
+    #time { color: var(--gold); font-size: 26px; line-height: 1; }
+    #score { font-size: 15px; margin-top: 6px; }
+    #startScreen, #gameOver { position: fixed; inset: 0; display: grid; place-items: center; z-index: 10; background: rgba(12, 20, 16, 0.45); }
+    #gameOver { display: none; }
+    .screen { width: min(430px, calc(100vw - 32px)); text-align: center; background: var(--panel); border: 1px solid var(--gold); border-radius: 8px; padding: 28px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28); }
+    h1 { margin: 0 0 8px; color: var(--gold); font-size: clamp(38px, 9vw, 64px); line-height: 0.95; letter-spacing: 0; }
+    .subtitle { margin: 0 0 20px; color: #d5d1bc; }
+    button { border: 1px solid #e2bd67; border-radius: 4px; background: #9f4a38; color: #fff9e8; font-family: inherit; font-weight: bold; padding: 12px 20px; cursor: pointer; }
+    #controls { margin: 18px 0 0; font-size: 13px; color: #bbbba9; }
+    #mobileControls { display: none; position: fixed; inset: auto 16px 16px; justify-content: space-between; z-index: 6; pointer-events: none; }
+    .movePad { display: grid; grid-template-columns: repeat(3, 52px); grid-template-rows: repeat(3, 52px); gap: 4px; }
+    .actionPad { align-self: end; display: grid; grid-template-columns: repeat(3, 52px); gap: 4px; }
+    .actionPad #breathButton { grid-column: 3; grid-row: 1 / span 2; }
+    #mobileControls button { width: 52px; height: 52px; padding: 0; border-radius: 50%; pointer-events: auto; background: var(--panel); user-select: none; touch-action: none; }
+    #breathButton { width: 74px !important; height: 74px !important; }
+    @media (pointer: coarse) { #mobileControls { display: flex; } #controls { display: none; } }
+  </style>
+</head>
+<body>
+  <div id="hud">
+    <div id="stats" class="panel">
+      <span class="label">Health</span><div class="bar"><div id="healthFill" class="fill"></div></div>
+      <span class="label">Stamina</span><div class="bar"><div id="staminaFill" class="fill"></div></div>
+      <span class="label">Level</span><span id="level">1</span>
+      <span class="label">XP</span><div class="bar"><div id="xpFill" class="fill" style="background:#d8ad48"></div></div>
+    </div>
+    <div id="scorePanel" class="panel"><div id="time">02:00</div><div id="score">Friends 0 · Prey 0 · Serpents defeated 0</div></div>
+  </div>
+  <div id="startScreen">
+    <div class="screen">
+      <h1>The Mystery of Aaravos</h1>
+      <p class="subtitle">Uncover the old magic. Survive the serpents. Find allies.</p>
+      <button id="startButton">Enter Xadia</button>
+      <p id="controls">WASD: move · Q/E: descend/ascend · Shift: fly for 10 seconds · F: make friends · Space: fire</p>
+    </div>
+  </div>
+  <div id="gameOver">
+    <div class="screen">
+      <h1 id="endTitle">The Hunt Ends</h1>
+      <p id="endStats" class="subtitle"></p>
+      <button id="restartButton">Rise again</button>
+    </div>
+  </div>
+  <div id="mobileControls">
+    <div class="movePad">
+      <span></span><button data-key="ArrowUp">▲</button><span></span>
+      <button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button>
+      <span></span><span></span><span></span>
+    </div>
+    <div class="actionPad">
+      <button data-key="shift">Fly</button>
+      <button data-key="q">Q</button>
+      <button data-key="e">E</button>
+      <button data-key="f">F</button>
+      <button id="breathButton" data-key=" ">Fire</button>
+    </div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
